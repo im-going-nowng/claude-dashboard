@@ -25,7 +25,8 @@ function renderRateLimit(data: RateLimitData, ctx: WidgetContext, labelKey: Labe
 
   const { translations: t } = ctx;
   const color = getColorForPercent(data.utilization);
-  const label = `${t.labels[labelKey]}: ${colorize(`${data.utilization}%`, color)}`;
+  const remaining = 100 - data.utilization;
+  const label = `${t.labels[labelKey]}: ${colorize(`${remaining}%`, color)}`;
 
   if (!data.resetsAt) return label;
   return `${label} (${formatTimeRemaining(data.resetsAt, t)})`;

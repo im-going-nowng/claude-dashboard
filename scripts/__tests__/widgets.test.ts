@@ -1083,7 +1083,7 @@ describe('widgets', () => {
       expect(data?.secondaryPercent).toBe(10);
     });
 
-    it('should render model name and percentages', () => {
+    it('should render model name and remaining percentages', () => {
       const ctx = createContext();
       const data = {
         model: 'gpt-5.2-codex',
@@ -1098,9 +1098,9 @@ describe('widgets', () => {
       expect(result).toContain(ICON.blueDiamond);
       expect(result).toContain('gpt-5.2-codex');
       expect(result).toContain('5h:');
-      expect(result).toContain('25%');
+      expect(result).toContain('75%');
       expect(result).toContain('7d:');
-      expect(result).toContain('10%');
+      expect(result).toContain('90%');
     });
 
     it('should render reset times', () => {

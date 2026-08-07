@@ -23,7 +23,8 @@ function formatRateLimit(
   ctx: WidgetContext
 ): string {
   const color = getColorForPercent(percent);
-  let result = `${label}: ${colorize(`${Math.round(percent)}%`, color)}`;
+  const remaining = Math.round(100 - percent);
+  let result = `${label}: ${colorize(`${remaining}%`, color)}`;
 
   if (resetAt) {
     const resetTime = formatTimeRemaining(new Date(resetAt * 1000), ctx.translations);

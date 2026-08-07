@@ -1321,7 +1321,8 @@ function renderRateLimit(data, ctx, labelKey) {
   }
   const { translations: t } = ctx;
   const color = getColorForPercent(data.utilization);
-  const label = `${t.labels[labelKey]}: ${colorize(`${data.utilization}%`, color)}`;
+  const remaining = 100 - data.utilization;
+  const label = `${t.labels[labelKey]}: ${colorize(`${remaining}%`, color)}`;
   if (!data.resetsAt)
     return label;
   return `${label} (${formatTimeRemaining(data.resetsAt, t)})`;
@@ -2532,7 +2533,8 @@ async function fetchFromCodexApi(auth, tokenHash) {
 // scripts/widgets/codex-usage.ts
 function formatRateLimit(label, percent, resetAt, ctx) {
   const color = getColorForPercent(percent);
-  let result = `${label}: ${colorize(`${Math.round(percent)}%`, color)}`;
+  const remaining = Math.round(100 - percent);
+  let result = `${label}: ${colorize(`${remaining}%`, color)}`;
   if (resetAt) {
     const resetTime = formatTimeRemaining(new Date(resetAt * 1e3), ctx.translations);
     if (resetTime) {

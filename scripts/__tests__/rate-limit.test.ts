@@ -68,13 +68,13 @@ describe('rate-limit widgets', () => {
       expect(data?.isError).toBeUndefined();
     });
 
-    it('should render utilization percentage', () => {
+    it('should render remaining percentage', () => {
       const ctx = createContext(null);
       const data = { utilization: 75, resetsAt: null };
       const result = rateLimit5hWidget.render(data, ctx);
 
       expect(result).toContain('5h');
-      expect(result).toContain('75%');
+      expect(result).toContain('25%');
     });
   });
 
@@ -156,7 +156,7 @@ describe('rate-limit widgets', () => {
       const result = rateLimit7dSonnetWidget.render(data, ctx);
 
       expect(result).toContain('7d-S');
-      expect(result).toContain('60%');
+      expect(result).toContain('40%');
     });
   });
 
@@ -198,7 +198,7 @@ describe('rate-limit widgets', () => {
       const result = rateLimit7dFableWidget.render(data, ctx);
 
       expect(result).toContain('7d-F');
-      expect(result).toContain('45%');
+      expect(result).toContain('55%');
     });
   });
 });
